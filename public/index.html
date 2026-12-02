@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huebound</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Huebound</h1>
+    <p class="tag">paint yourself into the scenery</p>
+  </header>
+  <main>
+    <canvas id="view" width="640" height="360" aria-label="Room preview rendered by the software rasterizer"></canvas>
+    <p id="status" role="status">loading renderer...</p>
+    <p class="help">Drag to orbit, mouse wheel to zoom, M toggles the mannequin.</p>
+  </main>
+  <script type="module" src="/dist/src/client/main.js"></script>
+</body>
+</html>

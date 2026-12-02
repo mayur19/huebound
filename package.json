@@ -1,0 +1,28 @@
+{
+  "name": "huebound",
+  "version": "0.2.0",
+  "description": "Multiplayer paint-to-hide game built on an exact, multithreaded CPU software renderer and a perceptual camouflage judge with pixel-exact replays.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node scripts/clean.mjs",
+    "test": "npm run build && node --test --test-reporter=spec \"dist/tests/unit/**/*.test.js\"",
+    "conformance": "npm run build && node scripts/conformance.mjs",
+    "reference": "npm run build && node dist/tools/reference-check.js",
+    "reference:update": "npm run build && node dist/tools/update-reference.js",
+    "bench": "npm run build && node dist/tools/bench.js",
+    "replay-check": "npm run build && node dist/tools/replay-check.js",
+    "golden:update": "npm run build && node dist/tools/update-golden.js",
+    "start": "npm run build && node dist/src/server/main.js",
+    "e2e": "playwright test -c playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "typescript": "5.9.3"
+  }
+}

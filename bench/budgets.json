@@ -1,0 +1,31 @@
+{
+  "machine": "4 cores, 16 GB, no GPU, Node 22; browser runs use Chrome with 4 workers",
+  "resolution": [1280, 720],
+  "scenarios": {
+    "R01-full-frame": {
+      "description": "One spectator frame of the full arena: 1,000,000 triangles including 64 painted characters, 1280x720, 4 workers",
+      "metric": "p95 frame time over 120 frames of a scripted camera path",
+      "budgetMs": 33.3
+    },
+    "R02-judge-tick": {
+      "description": "Camouflage judge for one tick: 48 hiders x (8 standard + 16 seeker) views at 160x90",
+      "metric": "p95 wall time over 30 ticks",
+      "budgetMs": 1000
+    },
+    "R03-replay-minute": {
+      "description": "Re-simulate one minute of a 64-player match (1,800 ticks) and verify 60 checkpoints at 1280x720",
+      "metric": "wall time",
+      "budgetMs": 60000
+    },
+    "R04-scene-build": {
+      "description": "Generate the full arena and build its acceleration structures (BVH, bins)",
+      "metric": "wall time",
+      "budgetMs": 1500
+    },
+    "R05-replay-corpus": {
+      "description": "Verify the 10,000-match replay corpus (checkpoint every 300 ticks) on 4 cores",
+      "metric": "wall time",
+      "budgetMs": 14400000
+    }
+  }
+}
